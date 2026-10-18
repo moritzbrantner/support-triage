@@ -14,3 +14,14 @@ jobs:
     with:
       setup_command: rustup component add rustfmt clippy
       command: cargo fmt --all -- --check && cargo clippy --all-targets -- -D warnings && cargo test --locked && cargo run --locked --example synthetic_case && cargo run --locked --example tenant_pseudonyms
+
+  merge-ready:
+    name: merge-ready
+    if: ${{ always() }}
+    needs: ["validate"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: moritzbrantner/reusable-workflows/.github/actions/merge-ready@b0f25f241d76af2584dfc9e375084ff5c5cb97da
+        with:
+          needs: ${{ toJSON(needs) }}
+          required: '["validate"]'
