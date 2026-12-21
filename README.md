@@ -28,6 +28,8 @@ cargo run --locked --example synthetic_case
 
 The example demonstrates exact-value allowlisting, exact vault token substitution, unknown-field omission and known-value egress rejection against **synthetic** fields only. It deliberately does not process arbitrary free text, build an MCP server, or investigate tickets.
 
+`cargo run --locked --example marker_intake` shows the synthetic Azure DevOps-shaped intake (`support_triage::intake`, Atlas 5.2/5.4): only an item carrying the configured triage marker in an authorized project, resolving to one tenant, starts a run; relevant changes start a revision-bound rerun; duplicate, out-of-order, irrelevant, unmarked, cross-tenant and investigator-generated events start none. The marker grants no data access; the resulting case still passes the gateway. There is no Azure DevOps client.
+
 ## Ecosystem responsibilities
 
 - [nlp-stack](https://github.com/moritzbrantner/nlp-stack): linguistic and model-based NER capabilities.
