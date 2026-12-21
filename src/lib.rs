@@ -7,6 +7,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::error::Error;
 use std::fmt;
 
+pub mod intake;
+
 /// Policies must be defined by the trusted side, never by the investigator.
 #[derive(Default)]
 pub struct FieldPolicy {
