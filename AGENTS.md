@@ -13,7 +13,7 @@ Read `README.md`, `CONTEXT.md`, `docs/DECISION-ATLAS.md`, and `docs/adr/0001-tru
 
 ## Conventions
 
-This repo began empty with no installed conventions. `conventions.json` selects current upstream `rust` and `security` modules, but no `conventions.lock.json` or `.conventions/` snapshot is installed; convention versions are not pinned. The canonical discovery URL is https://moritzbrantner.github.io/coding-agent-conventions/agent-tool.json. Resolve the **current** registry, run `coding-tooling conventions update` to install managed material when tooling is available, and honor repository-local exceptions before broader shared rules. Do not fabricate managed snapshots or pin stale policy.
+`conventions.json` selects the shared `rust` and `security` modules. Read the current rules in `coding-agent-conventions` before implementing (`coding-tooling conventions resolve` lists them); no copy is kept here. Repository-local exceptions belong in this file.
 
 ## Verify
 

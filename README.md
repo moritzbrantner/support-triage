@@ -45,6 +45,6 @@ Do not duplicate these capabilities inside this application. Adopt them only whe
 - [Architecture decision](docs/adr/0001-trust-boundaries.md) records the synthetic-first bootstrap and its limits.
 - [First product slice](https://github.com/moritzbrantner/support-triage/issues/1) defines the path from case intake to inspectable diagnosis and review.
 
-`conventions.json` selects the current `rust` and `security` convention modules. There is no installed `conventions.lock.json` or `.conventions/` snapshot yet; the repository does **not** pin convention versions. Run `coding-tooling conventions update` with the current canonical registry to install managed snapshots rather than manufacturing lockfiles.
+`conventions.json` selects the shared `rust` and `security` convention modules. `coding-tooling` always reads their current rules, so this repository keeps no copy.
 
 As a temporary bootstrap exception to the public-repository Pages expectation, no Pages site is published yet. The first vertical slice will use a real Rust-owned fixture/report path, not a parallel browser policy engine.
